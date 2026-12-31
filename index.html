@@ -1,0 +1,159 @@
+# <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe3ec">
+<title>Love for Resti ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#f36b9b;--rose:#b83d6b;--ink:#663448;--paper:#fffafc;--muted:#9a687c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:#fff5f8;overflow-x:hidden}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,#fff 0,#ffe8f0 48%,#ffc8da 100%);transition:opacity .8s,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-box{max-width:440px}
+.intro-flower{font-size:54px;animation:float 3s ease-in-out infinite}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#b45a7c}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
+.intro-box h1{font-size:clamp(42px,11vw,68px);line-height:1.05;margin:14px 0;color:var(--rose)}
+.intro-box p{line-height:1.7;color:#8b5c70}
+.btn{border:0;border-radius:50px;padding:14px 23px;background:linear-gradient(135deg,#f47aa4,#df4e83);color:white;font-weight:700;box-shadow:0 10px 24px #e86c9b44;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+.btn.light{background:white;color:var(--rose);box-shadow:0 8px 22px #8e3b5d18}
+nav{position:sticky;top:0;z-index:4;background:#fffaf0dd;backdrop-filter:blur(14px);border-bottom:1px solid #f5dce5}
+.nav-inner{max-width:980px;margin:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:'Playfair Display',serif;color:var(--rose);font-weight:700;font-size:20px}
+.nav-tag{font-size:11px;letter-spacing:1px;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:0 20px}
+.hero{min-height:590px;display:grid;place-items:center;text-align:center;padding:75px 0 55px;position:relative}
+.hero .badge{display:inline-block;padding:8px 14px;border-radius:30px;background:#ffe4ed;color:#b34d74;font-size:12px;font-weight:700;letter-spacing:1px}
+.hero h2{font-size:clamp(48px,10vw,86px);line-height:1.02;margin:22px 0 14px;color:#a93663}
+.hero h2 em{font-style:normal;color:#f16f9d}
+.hero p{max-width:520px;margin:0 auto 24px;line-height:1.8;color:#8a6374}
+.hero-heart{font-size:30px;letter-spacing:9px;margin-top:30px}
+.section{padding:64px 0}
+.section-head{text-align:center;margin-bottom:26px}
+.section-head .kicker{margin-bottom:8px}
+.section-head h2{font-size:clamp(30px,6vw,43px);margin:0;color:#a93663}
+.section-head p{color:var(--muted);line-height:1.7}
+.paper{max-width:680px;margin:auto;background:#fff;border:1px solid #f7dce6;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #a7476b12;position:relative}
+.paper:before{content:'♡';position:absolute;right:23px;top:12px;font-size:35px;color:#f5b5ca}
+.paper h3{font-family:'Playfair Display',serif;font-size:27px;color:#b33e6b;margin:0 0 18px}
+.letter-text{font-size:15px;line-height:2;color:#755064;white-space:pre-line;min-height:145px}
+.sign{font-family:'Playfair Display',serif;font-size:22px;color:#c34876;margin-top:20px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.memory{min-height:175px;border-radius:22px;background:linear-gradient(145deg,#ffe5ee,#fff);border:1px solid #f5d4e0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;gap:9px}
+.memory .emoji{font-size:38px}
+.memory strong{font-family:'Playfair Display',serif;color:#a93663;font-size:18px}
+.memory span{font-size:12px;line-height:1.5;color:#926c7e}
+.question{max-width:650px;margin:auto;text-align:center;background:linear-gradient(145deg,#fce0e9,#fff);border:1px solid #f5d0dd;padding:32px 20px;border-radius:28px}
+.question h3{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 10px;color:#a93663}
+.question p{color:#896174}
+#answer{min-height:30px;color:#ad3d6b;font-weight:700;margin:18px 0 0}
+.final-card{max-width:680px;margin:auto;text-align:center;padding:38px 22px;border-radius:30px;background:linear-gradient(140deg,#f57da5,#d94f83);color:white;box-shadow:0 18px 45px #d94f8330}
+.final-card h2{font-size:38px;margin:10px 0}
+.final-card p{line-height:1.8;color:#fff4f7}
+footer{text-align:center;padding:34px 10px 46px;color:#a77b8d;font-size:12px}
+.heart{position:fixed;top:-35px;z-index:0;pointer-events:none;animation:fall linear forwards;opacity:.8}
+main,nav{position:relative;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
+@media(max-width:650px){.memory-grid{grid-template-columns:1fr}.memory{min-height:130px}.hero{min-height:530px}.nav-tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-flower">🌷</div>
+    <div class="kicker">a little surprise for someone special</div>
+    <h1>For Resti<br>with love ♡</h1>
+    <p>Dilah punya sesuatu yang ingin disampaikan.<br>Halaman kecil ini khusus untuk kamu.</p>
+    <button class="btn" id="enter">Buka kejutan ♡</button>
+  </div>
+</div>
+
+<nav><div class="nav-inner"><div class="brand">Dilah ♡ Resti</div><div class="nav-tag">MADE WITH LOVE</div></div></nav>
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge">✦ A LITTLE PAGE FOR YOU ✦</span>
+      <h2>Hai, <em>Resti.</em><br>You're special.</h2>
+      <p>Di antara banyak hal sederhana dalam hidup, mengenal kamu adalah salah satu hal yang ingin aku syukuri. Jadi, ini ada kejutan kecil buat kamu. 💗</p>
+      <button class="btn" onclick="document.getElementById('surat').scrollIntoView({behavior:'smooth'})">Ada surat untukmu ↓</button>
+      <div class="hero-heart">♡ 🌸 ♡ 🌷 ♡</div>
+    </div>
+  </section>
+
+  <section class="section" id="surat">
+    <div class="section-head"><div class="kicker">A LETTER FROM DILAH</div><h2>Surat kecil untukmu</h2><p>Baca pelan-pelan, ya. 💌</p></div>
+    <div class="paper">
+      <h3>Dear Resti,</h3>
+      <div class="letter-text" id="letterText">Hai Resti...
+
+Ada hal sederhana yang ingin Dilah sampaikan. Terima kasih sudah hadir dan menjadi bagian dari cerita hari-hariku.
+
+Aku nggak berharap semuanya selalu sempurna. Aku cuma berharap kita bisa saling menghargai, saling memahami, jujur satu sama lain, dan tetap saling menyemangati.
+
+Semoga kamu selalu punya alasan untuk tersenyum, selalu dikelilingi hal baik, dan nggak lupa kalau kamu itu berharga.
+
+Terima kasih sudah menjadi kamu. 💗</div>
+      <div class="sign">With care, Dilah ♡</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="kicker">LITTLE REMINDERS</div><h2>Hal yang ingin kuingatkan</h2><p>Beberapa pesan kecil untuk Resti.</p></div>
+    <div class="memory-grid">
+      <div class="memory"><div class="emoji">🌷</div><strong>Keep smiling</strong><span>Jangan lupa kasih ruang untuk bahagia hari ini.</span></div>
+      <div class="memory"><div class="emoji">🫶</div><strong>You matter</strong><span>Kamu berharga, lebih dari yang kamu kira.</span></div>
+      <div class="memory"><div class="emoji">✨</div><strong>Keep shining</strong><span>Terus jadi diri sendiri dan tumbuh dengan caramu.</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="kicker">ONE LITTLE QUESTION</div><h2>Boleh tanya sesuatu?</h2></div>
+    <div class="question">
+      <div style="font-size:42px">🥺💗</div>
+      <h3>Apakah kejutan ini bikin kamu tersenyum?</h3>
+      <p>Pilih jawaban yang paling cocok.</p>
+      <button class="btn" data-answer="Yeay! Berarti misi Dilah berhasil bikin Resti tersenyum. 💞">Iya dong! 💖</button>
+      <button class="btn light" data-answer="Hehe, semoga setelah ini senyumnya muncul ya, Resti. 🌷">Sedikit hehe 😆</button>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="final-card">
+      <div style="font-size:42px">💗🌷💗</div>
+      <h2>That's all, Resti!</h2>
+      <p>Semoga halaman kecil ini bisa jadi pengingat bahwa ada seseorang yang berharap hal-hal baik selalu datang kepadamu.</p>
+      <button class="btn light" id="surprise">Klik untuk pesan terakhir ✨</button>
+    </div>
+  </section>
+</main>
+<footer>Made with ♡ by Dilah, especially for Resti.</footer>
+
+<script>
+const intro=document.getElementById('intro');
+document.getElementById('enter').addEventListener('click',()=>intro.classList.add('hide'));
+document.querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById('answer').textContent=btn.dataset.answer));
+document.getElementById('surprise').addEventListener('click',()=>alert('Resti, jangan lupa jaga diri, tetap semangat, dan bahagia ya. Kamu pantas mendapatkan banyak hal baik. — Dilah 💗'));
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(()=>{
+    const el=document.createElement('span');
+    el.className='heart';
+    el.textContent=['♡','💗','💕','🌸','✨'][Math.floor(Math.random()*5)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(14+Math.random()*20)+'px';
+    el.style.animationDuration=(5+Math.random()*5)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),10500);
+  },650);
+}
+</script>
+</body>
+</html>
